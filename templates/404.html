@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Mariam Salah Abdelghany</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="error-page">
+        <div class="container">
+            <div class="error-content">
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="btn close"></span>
+                            <span class="btn minimize"></span>
+                            <span class="btn maximize"></span>
+                        </div>
+                        <div class="terminal-title">error_404.log</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line">
+                            <span class="prompt">mariam@security:~$</span>
+                            <span class="command">ls -la /requested/page</span>
+                        </div>
+                        <div class="terminal-output">
+                            <p class="error-text">ls: cannot access '/requested/page': No such file or directory</p>
+                            <br>
+                            <p class="error-code">ERROR 404: Page Not Found</p>
+                            <p class="error-message">The page you're looking for has either been moved, deleted, or never existed.</p>
+                            <br>
+                            <div class="terminal-line">
+                                <span class="prompt">mariam@security:~$</span>
+                                <span class="command">cat suggested_actions.txt</span>
+                            </div>
+                            <ul class="suggestions">
+                                <li><a href="{{ url_for('index') }}">Return to Home</a></li>
+                                <li><a href="{{ url_for('index') }}#about">About Me</a></li>
+                                <li><a href="{{ url_for('index') }}#skills">Skills & Expertise</a></li>
+                                <li><a href="{{ url_for('index') }}#contact">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+        
+        .error-content {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            padding: 2rem;
+        }
+        
+        .error-text {
+            color: var(--accent-red);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .error-code {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .error-message {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        
+        .suggestions {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        
+        .suggestions li {
+            margin: 0.5rem 0;
+        }
+        
+        .suggestions a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .suggestions a:hover {
+            color: var(--secondary);
+        }
+    </style>
+</body>
+</html>
